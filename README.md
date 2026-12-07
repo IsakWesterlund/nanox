@@ -4,6 +4,14 @@ A GPU-accelerated `nano` alternative for **Ghostty (`libghostty`)** and **Kitty*
 
 Type `nanox file.ts` or `nanox README.md` instead of `nano` to get native GPU-rendered syntax highlighting, rich GitHub-Flavored Markdown rendering, live split editing, unified diff viewing, and instant search highlights right inside your terminal — with familiar `nano` shortcuts.
 
+![nanox rendering Markdown inside Ghostty](docs/preview-markdown.png)
+
+## Screenshots
+
+| Syntax-Highlighted Code | Live Split Markdown Editing |
+| --- | --- |
+| ![nanox code view in Ghostty](docs/preview-code.png) | ![nanox split Markdown editing in Ghostty](docs/preview-split.png) |
+
 ## Features
 
 - **Runs inside your terminal** (`terminal: true` via the Kitty Graphics Protocol) — fills Ghostty / Kitty seamlessly, follows resizes, supports mouse wheel, drag-to-select + OSC 52 copy, paste, and Kitty keyboard events.

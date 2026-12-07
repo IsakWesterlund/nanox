@@ -1,0 +1,59 @@
+{
+  "name": "nanox",
+  "version": "0.1.0",
+  "description": "A GPU-accelerated nano alternative for Ghostty and Kitty terminals powered by GPUIX",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/IsakWesterlund/nanox.git"
+  },
+  "homepage": "https://github.com/IsakWesterlund/nanox#readme",
+  "bugs": {
+    "url": "https://github.com/IsakWesterlund/nanox/issues"
+  },
+  "type": "module",
+  "os": [
+    "darwin",
+    "linux"
+  ],
+  "keywords": [
+    "nano",
+    "terminal",
+    "editor",
+    "ghostty",
+    "libghostty",
+    "kitty",
+    "gpuix",
+    "gpui",
+    "markdown",
+    "syntax-highlighting"
+  ],
+  "bin": {
+    "nanox": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist/cli.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "bun run src/cli.tsx",
+    "dev": "bun --hot src/cli.tsx",
+    "build:cli": "bun run scripts/build-cli.ts",
+    "build": "bun run scripts/build.ts",
+    "prepublishOnly": "bun run typecheck && bun test && bun run build:cli",
+    "install-global": "bun run build && mkdir -p ~/.local/bin && cp -f dist/nanox ~/.local/bin/nanox && chmod +x ~/.local/bin/nanox",
+    "test": "bun test",
+    "typecheck": "bun x tsc --noEmit"
+  },
+  "dependencies": {
+    "@gpuix/native": "0.11.0",
+    "@gpuix/react": "0.11.0",
+    "react": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}

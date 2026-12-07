@@ -1,53 +1,68 @@
 # nanox
 
-A GPU-accelerated `nano` alternative for **Ghostty (`libghostty`)** and **Kitty** terminals, powered by [GPUIX](https://gpuix.dev/#run-in-a-terminal) (Zed's GPUI + React).
-
-Type `nanox file.ts` or `nanox README.md` instead of `nano` to get native GPU-rendered syntax highlighting, rich GitHub-Flavored Markdown rendering, live split editing, unified diff viewing, and instant search highlights right inside your terminal — with familiar `nano` shortcuts.
+**`nano`, rendered like a native GPU app — right inside your terminal.**
 
 ![nanox rendering Markdown inside Ghostty](docs/preview-markdown.png)
 
-## Screenshots
+## Why
 
-| Syntax-Highlighted Code | Live Split Markdown Editing |
+Most of the time you open a file from the shell, you don't want an IDE. You want to read a `README.md`, inspect a config or source file on a remote box, scan a patch, or make a quick edit and get back to your prompt.
+
+So you reach for `nano`, `less`, or `cat` — and immediately fall back to a 1980s grid of monospace character cells. Reading prose or Markdown tables in a cell grid is exhausting, long files feel cramped, and bouncing out to a separate desktop app breaks your flow (and stops working the moment you're SSH'd into a Linux server).
+
+Modern terminals like **Ghostty** and **Kitty** broke that ceiling. Because they speak the Kitty Graphics Protocol, a terminal app no longer has to pretend it's a VT100 — it can render real typography, smooth scrolling, and native GPU frames directly inside your terminal pane.
+
+`nanox` is built for those everyday terminal moments using Zed's GPUI (via [GPUIX](https://gpuix.dev/#run-in-a-terminal)):
+
+- **Zero new habits.** Keep your `nano` muscle memory — `nanox +42 file.ts`, `^W` to search, `^O` to save, `^X` to exit. No modes to memorize, no config files to maintain.
+- **Built for reading first, editing in one keystroke.** Markdown opens rendered with real headings, tables, and clickable links; code opens cleanly highlighted; diffs open structured. Press `^E` to edit or `^P` for live side-by-side preview whenever you need to change something.
+- **Never leave your terminal — even over SSH.** Works inline in Ghostty and Kitty locally or over SSH from a remote Linux machine, and falls back to a native desktop window (`-w`) anywhere else.
+
+| Code (`nanox src/cli.tsx`) | Live Split Markdown (`nanox -s README.md`) |
 | --- | --- |
 | ![nanox code view in Ghostty](docs/preview-code.png) | ![nanox split Markdown editing in Ghostty](docs/preview-split.png) |
 
-## Features
-
-- **Runs inside your terminal** (`terminal: true` via the Kitty Graphics Protocol) — fills Ghostty / Kitty seamlessly, follows resizes, supports mouse wheel, drag-to-select + OSC 52 copy, paste, and Kitty keyboard events.
-- **Native GPUI code rendering (`<code>`)** — Tree-sitter/Syntect syntax highlighting computed in Rust with crisp line numbers, horizontal panning, and zero lag.
-- **Rich Markdown rendering (`<markdown>`)** — Headings, tables, blockquotes, task lists, strikethrough, autolinks, and syntax-highlighted fenced code blocks, plus live **Split** editing.
-- **Unified Diff viewer (`<diff>`)** — Word-level diff highlights and collapsible files for `.diff` / `.patch` files.
-- **Familiar `nano` shortcuts** — `^O` Write Out, `^W` Where Is (with GPU search highlights), `^\` Find & Replace, `^_` Go To Line, `^E` Edit/View, `^P` Split Live Preview, `^G` Help, `^V`/`^Y` Page Down/Up, and `^X` Exit with unsaved-changes confirmation.
-- **Dark & Light Studio themes** — Switch on the fly with `^T` or `--theme light`.
-- **Desktop window fallback** — Pass `-w` / `--window` to open a native GPUI window from any terminal.
-
 ## Quick Start
 
+Requires [Ghostty](https://ghostty.org/) or [Kitty](https://sw.kovidgoyal.net/kitty/) for inline terminal rendering (pass `-w` in any other terminal to open a native window instead).
+
 ```bash
-# Run immediately with bunx (Ghostty or Kitty)
+# Try it with Bun
 bunx nanox README.md
 bunx nanox src/app.ts
 
-# Or install globally with Bun
-bun install -g nanox
-nanox README.md
-```
-
-### Local Development / Standalone Binary
-
-```bash
-# Run directly from source
-bun run start src/App.tsx
-
-# Build the bunx/npm CLI bundle (dist/cli.mjs)
-bun run build:cli
-
-# Build a standalone compiled binary and install to ~/.local/bin/nanox
+# Or build & install a standalone binary from source (~/.local/bin/nanox)
+git clone https://github.com/IsakWesterlund/nanox.git
+cd nanox
+bun install
 bun run install-global
 ```
 
-## Usage
+## Reference
+
+<details>
+<summary><strong>Keybindings</strong> (nano-compatible)</summary>
+
+| Shortcut | Action |
+| --- | --- |
+| `^X` / `Cmd+Q` / `q` | Exit (prompts to save if modified) |
+| `^O` / `Cmd+S` | Write Out (Save / Save As) |
+| `^W` / `Cmd+F` / `/` | Where Is (live search with highlights) |
+| `^\` / `Alt+R` | Find & Replace |
+| `^_` / `Cmd+G` / `:` | Go To Line |
+| `^E` / `e` / `i` | Toggle Edit / View |
+| `^P` / `s` | Toggle Split live preview |
+| `^M` | Toggle Markdown Rendered / Source |
+| `^R` / `Cmd+O` | Open another file |
+| `^T` | Toggle Dark / Light theme |
+| `^N` / `l` | Toggle line numbers |
+| `^V` / `^Y` | Page Down / Page Up |
+| `^G` / `?` | Toggle Help overlay |
+
+</details>
+
+<details>
+<summary><strong>CLI Options</strong></summary>
 
 ```text
 nanox [options] [+LINE] [file]
@@ -68,27 +83,17 @@ Options:
   -V, --version         Show version
 ```
 
-## Keybindings
+</details>
 
-| Shortcut | Action |
-| --- | --- |
-| `^X` / `Cmd+Q` / `q` | Exit (prompts to save if modified) |
-| `^O` / `Cmd+S` | Write Out (Save / Save As) |
-| `^W` / `Cmd+F` / `/` | Where Is (live search with GPU highlights) |
-| `^\` / `Alt+R` | Find & Replace |
-| `^_` / `Cmd+G` / `:` | Go To Line |
-| `^E` / `e` / `i` | Toggle Edit / View mode |
-| `^P` / `s` | Toggle Split live-preview mode |
-| `^M` | Toggle Markdown Rendered / Source view |
-| `^R` / `Cmd+O` | Open another file |
-| `^T` | Toggle Dark / Light theme |
-| `^N` / `l` | Toggle line numbers |
-| `^V` / `^Y` | Page Down / Page Up |
-| `^G` / `?` | Toggle Help overlay |
-
-## Development & Tests
+<details>
+<summary><strong>Development</strong></summary>
 
 ```bash
-bun run typecheck
-bun test
+bun run start README.md   # Run from source
+bun run build:cli         # Build bunx/npm bundle (dist/cli.mjs)
+bun run install-global    # Compile standalone binary to ~/.local/bin/nanox
+bun run typecheck         # Type-check
+bun test                  # Run test suite
 ```
+
+</details>

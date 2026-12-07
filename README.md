@@ -1,22 +1,20 @@
 # nanox
 
-**`nano`, rendered like a native GPU app — right inside your terminal.**
+Sometimes you just want to read a file without leaving the terminal — without squinting at raw Markdown or jumping into a full editor. **`nanox` is built for that.**
 
 ![nanox rendering Markdown inside Ghostty](docs/preview-markdown.png)
 
 ## Why
 
-Most of the time you open a file from the shell, you don't want an IDE. You want to read a `README.md`, inspect a config or source file on a remote box, scan a patch, or make a quick edit and get back to your prompt.
+When you're working in the shell, opening a file is usually a five-second detour: check a `README.md`, inspect a config on a remote server, skim a diff, or tweak a few lines and get back to your prompt.
 
-So you reach for `nano`, `less`, or `cat` — and immediately fall back to a 1980s grid of monospace character cells. Reading prose or Markdown tables in a cell grid is exhausting, long files feel cramped, and bouncing out to a separate desktop app breaks your flow (and stops working the moment you're SSH'd into a Linux server).
+You don't want to spin up an IDE for that. But reaching for `cat`, `less`, or `nano` drops you straight into a grid of monospace cells where prose is tiring to read, Markdown tables fall apart, and long files feel cramped.
 
-Modern terminals like **Ghostty** and **Kitty** broke that ceiling. Because they speak the Kitty Graphics Protocol, a terminal app no longer has to pretend it's a VT100 — it can render real typography, smooth scrolling, and native GPU frames directly inside your terminal pane.
+Ghostty and Kitty can render real GPU frames directly inside the terminal via the Kitty Graphics Protocol. `nanox` uses Zed's GPUI (through [GPUIX](https://gpuix.dev/#run-in-a-terminal)) so reading and quick edits feel like a native app, right where your cursor already is:
 
-`nanox` is built for those everyday terminal moments using Zed's GPUI (via [GPUIX](https://gpuix.dev/#run-in-a-terminal)):
-
-- **Zero new habits.** Keep your `nano` muscle memory — `nanox +42 file.ts`, `^W` to search, `^O` to save, `^X` to exit. No modes to memorize, no config files to maintain.
-- **Built for reading first, editing in one keystroke.** Markdown opens rendered with real headings, tables, and clickable links; code opens cleanly highlighted; diffs open structured. Press `^E` to edit or `^P` for live side-by-side preview whenever you need to change something.
-- **Never leave your terminal — even over SSH.** Works inline in Ghostty and Kitty locally or over SSH from a remote Linux machine, and falls back to a native desktop window (`-w`) anywhere else.
+- **Readable by default.** Markdown opens rendered with real typography, tables, and clickable links. Code opens syntax-highlighted. Diffs open structured.
+- **Edit when you need to.** Hit `^E` to edit or `^P` for a live split preview, with the `nano` shortcuts you already know (`^W` to search, `^O` to save, `^X` to leave).
+- **Works where your shell is.** Runs inline in Ghostty and Kitty locally or over SSH from a remote Linux box, and falls back to a native desktop window (`-w`) anywhere else.
 
 | Code (`nanox src/cli.tsx`) | Live Split Markdown (`nanox -s README.md`) |
 | --- | --- |
